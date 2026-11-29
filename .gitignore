@@ -72,3 +72,4 @@ frontend/.env.local
 patch_*.py
 b8*.py
 !research/*.ipynb
+frontend/tsconfig.tsbuildinfo
