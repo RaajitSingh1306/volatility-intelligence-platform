@@ -1,6 +1,6 @@
 {
-  "run_utc": "2026-11-29T17:20:55Z",
-  "offline": true,
+  "run_utc": "2026-11-29T17:54:35Z",
+  "offline": false,
   "data_sha256": "3eba21334ea962da02d75616e60fa06b71f0d50414a367d06ab0277d3feb9c87",
   "data_report": {
     "rows_in": 3169,
@@ -13,7 +13,7 @@
     "first_date": "2014-01-03",
     "last_date": "2026-11-27"
   },
-  "git_commit": "ae71bc320ac7806b53c8b16b9d9658c37e5d42ce",
+  "git_commit": "ede3554994c2c550f4b220b1c9d643b72dc23b04",
   "env": {
     "platform": "Windows-11-10.0.26300-SP0",
     "python": "3.15.2",
