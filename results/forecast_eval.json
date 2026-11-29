@@ -1,0 +1,132 @@
+{
+  "task": "forecast log mean daily variance over next 5 sessions",
+  "proxy": "overnight gap^2 + Parkinson range variance (daily OHLC)",
+  "loss": "QLIKE = proxy/h - log(proxy/h) - 1 (lower is better)",
+  "dm_note": "dm_t_vs_har < 0 means HAR has the lower loss; Newey-West lag 5",
+  "config": {
+    "horizon": 5,
+    "min_train": 750,
+    "refit_har": 21,
+    "refit_hmm": 126,
+    "refit_garch": 63,
+    "seed": 0
+  },
+  "n_origins": 2392,
+  "oos_range": [
+    "2017-03-08",
+    "2026-11-19"
+  ],
+  "data_range": [
+    "2014-01-03",
+    "2026-11-27"
+  ],
+  "models": {
+    "rw": {
+      "qlike": 0.337,
+      "rmse_log": 0.7233,
+      "dm_t_vs_har": -2.0344
+    },
+    "ewma": {
+      "qlike": 0.3048,
+      "rmse_log": 0.696,
+      "dm_t_vs_har": -1.7861
+    },
+    "garch": {
+      "qlike": 0.2824,
+      "rmse_log": 0.6865,
+      "dm_t_vs_har": -0.4004
+    },
+    "har": {
+      "qlike": 0.2783,
+      "rmse_log": 0.6721,
+      "dm_t_vs_har": null
+    },
+    "har_regime": {
+      "qlike": 0.2798,
+      "rmse_log": 0.6733,
+      "dm_t_vs_har": -0.7203
+    }
+  },
+  "qlike_by_year": {
+    "2017": {
+      "rw": 0.2693,
+      "ewma": 0.1583,
+      "garch": 0.2077,
+      "har": 0.2143,
+      "har_regime": 0.2143
+    },
+    "2018": {
+      "rw": 0.3698,
+      "ewma": 0.3409,
+      "garch": 0.2962,
+      "har": 0.2649,
+      "har_regime": 0.2637
+    },
+    "2019": {
+      "rw": 0.2832,
+      "ewma": 0.232,
+      "garch": 0.211,
+      "har": 0.1981,
+      "har_regime": 0.1996
+    },
+    "2020": {
+      "rw": 0.489,
+      "ewma": 0.6477,
+      "garch": 0.5858,
+      "har": 0.699,
+      "har_regime": 0.7232
+    },
+    "2021": {
+      "rw": 0.2156,
+      "ewma": 0.1526,
+      "garch": 0.1448,
+      "har": 0.1355,
+      "har_regime": 0.1384
+    },
+    "2022": {
+      "rw": 0.2119,
+      "ewma": 0.1707,
+      "garch": 0.1448,
+      "har": 0.1511,
+      "har_regime": 0.1525
+    },
+    "2023": {
+      "rw": 0.2492,
+      "ewma": 0.1331,
+      "garch": 0.1585,
+      "har": 0.1637,
+      "har_regime": 0.1655
+    },
+    "2024": {
+      "rw": 0.5732,
+      "ewma": 0.4559,
+      "garch": 0.4262,
+      "har": 0.387,
+      "har_regime": 0.3802
+    },
+    "2025": {
+      "rw": 0.2919,
+      "ewma": 0.2815,
+      "garch": 0.2877,
+      "har": 0.2509,
+      "har_regime": 0.2433
+    },
+    "2026": {
+      "rw": 0.4126,
+      "ewma": 0.4637,
+      "garch": 0.3522,
+      "har": 0.3043,
+      "har_regime": 0.3021
+    }
+  },
+  "regime_p_high_share_above_0.5": 0.3558,
+  "env": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "arch": "9.0.0",
+    "hmmlearn": "0.3.3"
+  }
+}

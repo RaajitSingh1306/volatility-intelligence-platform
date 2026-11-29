@@ -128,9 +128,7 @@ def plot_garch_vol(
     axes[2].plot(df["garch_vol"] * 100, color="#E91E63", linewidth=0.9)
     axes[2].set_ylabel("Ann. Vol (%)")
     axes[2].set_title("GARCH(1,1) Conditional Volatility (Annualized)")
-    axes[2].axhline(15, color="green", linestyle="--", linewidth=0.8, label="Low threshold (15%)")
-    axes[2].axhline(30, color="orange", linestyle="--", linewidth=0.8, label="High threshold (30%)")
-    axes[2].legend()
+    # Regimes come from the HMM on 15 features, not from fixed volatility thresholds.
 
     plt.tight_layout()
     plt.savefig(save_path, dpi=150, bbox_inches="tight")

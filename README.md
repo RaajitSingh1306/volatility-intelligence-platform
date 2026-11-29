@@ -180,7 +180,7 @@ Source: `results/results.json`. The HMM mainly isolates the COVID crash; it does
 | **arch** | `8.0.0` | Econometric volatility modeling | Industry-standard conditional heteroskedasticity GARCH(1,1) estimation |
 | **scikit-learn** | `1.9.0` | Preprocessing & validation | `StandardScaler`, `TimeSeriesSplit(gap=5)`, and multi-class ROC-AUC metrics |
 | **SHAP** | `0.52.0` (recorded run) | Model explainability | `TreeExplainer` for the XGBoost classifier; `PermutationExplainer` on a Gradient Boosting surrogate for HMM-label interpretation |
-| **MLflow** | `3.15.1` | Experiment tracking | SQLite-backed registry tracking hyperparameters, fold AUCs, and model artifacts |
+| **MLflow** | `3.18.0` | Experiment tracking | SQLite-backed registry tracking hyperparameters, fold AUCs, and model artifacts |
 | **vectorbt** | `1.1.0` | Vectorized backtesting | Signal-based simulation with 0.1% fees, 0.1% slippage and a 1-day signal lag |
 | **FastAPI** | `0.141.1` | Production REST API | Asynchronous endpoints with Pydantic validation and in-memory `@lru_cache` |
 | **Next.js** | `^14.2.21` | Web console | Modern React 18 framework with SSR, static optimization, and dark-mode styling |
@@ -202,7 +202,7 @@ Source: `results/results.json`. The HMM mainly isolates the COVID crash; it does
 | --- | --- | --- |
 | **Realized Volatility (4)** | `rv_5d`, `rv_10d`, `rv_21d`, `rv_63d` | Rolling standard deviation of continuous log returns scaled by $\sqrt{252}$ |
 | **Vol-of-Vol Ratios (2)** | `vol_ratio_5_21`, `vol_ratio_21_63` | Short-term to medium/long-term volatility ratios ($>1.0$ indicates acceleration) |
-| **OHLC Estimators (2)** | `park_vol_21`, `gk_vol_21` | Parkinson ($\sim 2.5\times$ efficiency) and Garman-Klass ($\sim 5\times$ efficiency over close-to-close) |
+| **OHLC Estimators (2)** | `park_vol_21`, `gk_vol_21` | Parkinson (about 5x lower variance than close-to-close) and Garman-Klass (about 7x), for zero-drift price paths with no overnight gaps; both ignore overnight gaps on real data |
 | **Momentum (4)** | `mom_5d`, `mom_10d`, `mom_21d`, `mom_63d` | Multi-horizon price percentage changes $(P_t - P_{t-k}) / P_{t-k}$ |
 | **Microstructure & Risk (3)** | `rsi_14`, `vol_ma_ratio`, `drawdown` | 14-day RSI (simple rolling mean of gains and losses, not Wilder smoothing), volume divided by its 21-day mean, and high-water mark peak-to-trough drawdown |
 
@@ -257,6 +257,7 @@ Source: `results/metrics.json`. Each validation fold has 509 rows. Fold AUC is t
 | **Pooled OOF** | | 2016-05-17 to 2026-09-10 (2,545 rows) | 2,494 / 24 / 27 | **0.6515** |
 
 - Only 24 Mid and 27 High days exist in the validation windows, so every AUC rests on very few positive days. High appears only in fold 2.
+- Fold 2 trains on rows before 2018-06-07 and the first High Vol day is 2020-03-13, so its model never sees a High label. Its High-class AUC (one of the three classes averaged into 0.9061) is scored on a class the model never saw.
 - 0.6515 is the best of three sweep settings (`n_estimators` 200 / 300 / 500 gave 0.6515 / 0.6100 / 0.5958), so it is mildly optimistic.
 - **Platform dependence**: the fold table and the 0.6515 come from a Windows run. The same code and data on Linux (the Docker build that Render serves) give pooled OOF AUC 0.699 and a different top-SHAP order (`vol_ratio_21_63` first on Linux, `gk_vol_21` first on Windows). The live dashboard therefore shows 0.699. The seed is fixed (`random_state=42 + fold`), the cause is not investigated, and both values are below the 0.9455 baseline.
 - The mean of the five fold AUCs is 0.7362, but it includes two placeholders and is not used as the headline.
@@ -462,6 +463,7 @@ The Next.js frontend is deployed on Vercel:
 - **Results differ by platform**: the same seeded code gives AUC 0.6515 on Windows and 0.699 on Linux (Section 8). Reported numbers name the platform they came from.
 - **Labels are not volatility bands**: GARCH vol overlaps across labels (Low 8.7-47.9%, Mid 9.2-45.3%, High 47.4-92.0%), so a Mid Vol day can have the same GARCH vol as a Low day. The HMM clusters all 15 features, not volatility alone.
 - **Backtest**: 2 trades in 12 years; lower return and Sharpe than buy-and-hold, 4.75 points less max drawdown.
+- **Frozen snapshot**: `run.py` pins `END = "2026-09-12"`, so the deployed API and dashboard serve data through 2026-09-11 and do not update. "Tomorrow" on the dashboard means the session after that date.
 - **Free-Tier Cold Starts**: Render free-tier instances sleep after 15 minutes of inactivity; the frontend includes polling retry logic to handle 50-second wakeups gracefully.
 
 ---

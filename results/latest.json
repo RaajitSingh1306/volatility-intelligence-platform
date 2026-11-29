@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-11-27",
+  "horizon_sessions": 5,
+  "har_vol_ann": 0.16705397564552785,
+  "garch_vol_ann": 0.169096427591434,
+  "realized_5d_vol_ann": 0.189998824991906,
+  "realized_22d_vol_ann": 0.16026386913584365,
+  "p_high_regime": 0.9985023992179595,
+  "regime": "high-vol",
+  "regime_state_median_vol_ann": [
+    0.1007165040199884,
+    0.1913524307477089
+  ],
+  "regime_stay_prob": [
+    0.9729348877997644,
+    0.9455958417621828
+  ],
+  "n_train_rows": 3142
+}
