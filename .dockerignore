@@ -5,11 +5,9 @@ __pycache__/
 .pytest_cache/
 venv/
 .venv/
-mlflow.db
-mlruns/
-models/*.pkl
-outputs/
 frontend/
 research/
+tests/
+data/
 node_modules/
 .env
