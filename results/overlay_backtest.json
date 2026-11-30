@@ -14,176 +14,176 @@
   },
   "period": [
     "2017-03-08",
-    "2026-11-19"
+    "2026-11-20"
   ],
-  "n_days": 2392,
-  "sessions_per_year": 246.59,
+  "n_days": 2393,
+  "sessions_per_year": 246.63,
   "buy_and_hold": {
-    "ann_return": 0.1157,
-    "ann_vol": 0.1617,
-    "sharpe": 0.3651,
+    "ann_return": 0.1136,
+    "ann_vol": 0.1618,
+    "sharpe": 0.3535,
     "max_drawdown": -0.3844
   },
   "strategies": {
     "har_target_10": {
-      "ann_return": 0.0603,
+      "ann_return": 0.0591,
       "ann_vol": 0.0974,
-      "sharpe": -0.0031,
+      "sharpe": -0.0149,
       "max_drawdown": -0.2074,
       "avg_weight": 0.749,
-      "annual_turnover": 11.885,
+      "annual_turnover": 11.8881,
       "sharpe_diff_vs_bh_ci95": [
-        -0.6004,
-        -0.1459
+        -0.6053,
+        -0.1412
       ]
     },
     "har_target_12": {
-      "ann_return": 0.071,
-      "ann_vol": 0.1135,
-      "sharpe": 0.1007,
+      "ann_return": 0.0695,
+      "ann_vol": 0.1136,
+      "sharpe": 0.0884,
       "max_drawdown": -0.2292,
-      "avg_weight": 0.86,
-      "annual_turnover": 9.5079,
+      "avg_weight": 0.8599,
+      "annual_turnover": 9.5129,
       "sharpe_diff_vs_bh_ci95": [
-        -0.4772,
-        -0.0593
+        -0.4789,
+        -0.0507
       ]
     },
     "har_target_15": {
-      "ann_return": 0.0903,
-      "ann_vol": 0.1297,
-      "sharpe": 0.241,
+      "ann_return": 0.0884,
+      "ann_vol": 0.1298,
+      "sharpe": 0.2275,
       "max_drawdown": -0.2577,
       "avg_weight": 0.9439,
-      "annual_turnover": 5.0795,
+      "annual_turnover": 5.0842,
       "sharpe_diff_vs_bh_ci95": [
         -0.2968,
-        0.0434
+        0.0537
       ]
     },
     "har_target_18": {
-      "ann_return": 0.1023,
-      "ann_vol": 0.1395,
-      "sharpe": 0.3125,
+      "ann_return": 0.1003,
+      "ann_vol": 0.1396,
+      "sharpe": 0.2991,
       "max_drawdown": -0.2829,
       "avg_weight": 0.9762,
-      "annual_turnover": 2.5769,
+      "annual_turnover": 2.5761,
       "sharpe_diff_vs_bh_ci95": [
-        -0.1879,
-        0.0778
+        -0.1859,
+        0.0737
       ]
     },
     "garch_target_10": {
-      "ann_return": 0.0784,
+      "ann_return": 0.0771,
       "ann_vol": 0.0974,
-      "sharpe": 0.1712,
+      "sharpe": 0.1586,
       "max_drawdown": -0.1705,
       "avg_weight": 0.7453,
-      "annual_turnover": 5.182,
+      "annual_turnover": 5.181,
       "sharpe_diff_vs_bh_ci95": [
-        -0.4307,
-        0.032
+        -0.4212,
+        0.0309
       ]
     },
     "garch_target_12": {
-      "ann_return": 0.0842,
-      "ann_vol": 0.1143,
-      "sharpe": 0.2082,
+      "ann_return": 0.0826,
+      "ann_vol": 0.1144,
+      "sharpe": 0.1952,
       "max_drawdown": -0.2032,
       "avg_weight": 0.8655,
-      "annual_turnover": 4.5038,
+      "annual_turnover": 4.5031,
       "sharpe_diff_vs_bh_ci95": [
-        -0.379,
-        0.059
+        -0.3734,
+        0.0576
       ]
     },
     "garch_target_15": {
-      "ann_return": 0.0961,
-      "ann_vol": 0.1294,
-      "sharpe": 0.2827,
+      "ann_return": 0.0941,
+      "ann_vol": 0.1295,
+      "sharpe": 0.2684,
       "max_drawdown": -0.2359,
       "avg_weight": 0.9449,
-      "annual_turnover": 2.3577,
+      "annual_turnover": 2.3575,
       "sharpe_diff_vs_bh_ci95": [
-        -0.2756,
-        0.1046
+        -0.2713,
+        0.0928
       ]
     },
     "garch_target_18": {
-      "ann_return": 0.1038,
-      "ann_vol": 0.1375,
-      "sharpe": 0.325,
+      "ann_return": 0.1018,
+      "ann_vol": 0.1376,
+      "sharpe": 0.3113,
       "max_drawdown": -0.2614,
-      "avg_weight": 0.9737,
-      "annual_turnover": 1.2361,
+      "avg_weight": 0.9738,
+      "annual_turnover": 1.2358,
       "sharpe_diff_vs_bh_ci95": [
-        -0.1998,
-        0.1066
+        -0.199,
+        0.1026
       ]
     },
     "rw_target_10": {
-      "ann_return": 0.0626,
-      "ann_vol": 0.1009,
-      "sharpe": 0.0223,
+      "ann_return": 0.0611,
+      "ann_vol": 0.101,
+      "sharpe": 0.0081,
       "max_drawdown": -0.2303,
       "avg_weight": 0.798,
-      "annual_turnover": 10.4694,
+      "annual_turnover": 10.4848,
       "sharpe_diff_vs_bh_ci95": [
-        -0.6603,
-        -0.0049
+        -0.6695,
+        -0.0092
       ]
     },
     "rw_target_12": {
-      "ann_return": 0.0769,
-      "ann_vol": 0.1123,
-      "sharpe": 0.1495,
+      "ann_return": 0.0751,
+      "ann_vol": 0.1124,
+      "sharpe": 0.1343,
       "max_drawdown": -0.2327,
       "avg_weight": 0.8718,
-      "annual_turnover": 7.7149,
+      "annual_turnover": 7.7216,
       "sharpe_diff_vs_bh_ci95": [
-        -0.5083,
-        0.0873
+        -0.5114,
+        0.0917
       ]
     },
     "rw_target_15": {
-      "ann_return": 0.0933,
-      "ann_vol": 0.1234,
-      "sharpe": 0.2692,
+      "ann_return": 0.0913,
+      "ann_vol": 0.1235,
+      "sharpe": 0.254,
       "max_drawdown": -0.2171,
       "avg_weight": 0.9294,
-      "annual_turnover": 4.6911,
+      "annual_turnover": 4.6897,
       "sharpe_diff_vs_bh_ci95": [
-        -0.3477,
-        0.1691
+        -0.3539,
+        0.171
       ]
     },
     "rw_target_18": {
-      "ann_return": 0.1032,
-      "ann_vol": 0.1305,
-      "sharpe": 0.3307,
+      "ann_return": 0.1012,
+      "ann_vol": 0.1306,
+      "sharpe": 0.3163,
       "max_drawdown": -0.2057,
       "avg_weight": 0.9572,
-      "annual_turnover": 3.1107,
+      "annual_turnover": 3.1098,
       "sharpe_diff_vs_bh_ci95": [
         -0.256,
-        0.2043
+        0.2009
       ]
     },
     "regime_filter_p_high_0.5": {
-      "ann_return": 0.0227,
-      "ann_vol": 0.0906,
-      "sharpe": -0.4089,
+      "ann_return": 0.0208,
+      "ann_vol": 0.0908,
+      "sharpe": -0.4282,
       "max_drawdown": -0.2935,
-      "avg_weight": 0.6442,
-      "annual_turnover": 11.7523,
+      "avg_weight": 0.6444,
+      "annual_turnover": 11.749,
       "sharpe_diff_vs_bh_ci95": [
-        -1.4114,
-        -0.1422
+        -1.4226,
+        -0.1484
       ]
     }
   },
   "env": {
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "python": "3.12.10",
     "numpy": "2.5.3",
     "pandas": "3.0.5",
