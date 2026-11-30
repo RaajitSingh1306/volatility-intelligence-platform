@@ -11,7 +11,7 @@ Usage
 
 import logging
 import time
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +25,21 @@ DATA_DIR = Path("data")
 DATA_PATH = DATA_DIR / "nifty_ohlcv.csv"
 TICKER = "^NSEI"
 CACHE_MAX_AGE_DAYS = 7
+
+def _ist_now():
+    """Current time in IST without needing tzdata (UTC+05:30, no DST)."""
+    return datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+
+
+def drop_open_session(df, now_ist):
+    """Drop the bar dated today (IST) while that session is still open (before 16:00 IST)."""
+    if now_ist.hour >= 16:
+        return df
+    idx = pd.DatetimeIndex(df.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    return df[idx.normalize() < pd.Timestamp(now_ist.date())]
+
 
 def fetch_nifty(
     start: str = "2014-01-01",
@@ -40,7 +55,8 @@ def fetch_nifty(
         Start date in YYYY-MM-DD format.
     end : str | None
         End date in YYYY-MM-DD format.
-        If None, today's date is used.
+        If None, tomorrow (IST) is used, because yfinance treats end as exclusive and
+        today's bar must be included. A bar for a session still open is dropped.
     cache : bool
         If True and a cached CSV exists and is less than 7 days old,
         load from disk instead of downloading.
@@ -59,7 +75,7 @@ def fetch_nifty(
     """
 
     if end is None:
-        end = date.today().strftime("%Y-%m-%d")
+        end = (_ist_now().date() + timedelta(days=1)).strftime("%Y-%m-%d")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -113,6 +129,7 @@ def fetch_nifty(
     ].copy()
 
     df.dropna(inplace=True)
+    df = drop_open_session(df, _ist_now())
 
     df["returns"] = df["Close"].pct_change()
     df["log_returns"] = np.log(
