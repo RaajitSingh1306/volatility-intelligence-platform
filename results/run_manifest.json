@@ -1,21 +1,21 @@
 {
-  "run_utc": "2026-12-08T00:39:38Z",
+  "run_utc": "2026-12-08T22:31:08Z",
   "offline": false,
-  "data_sha256": "5d6d7cb15ba12372a49b4d20cc72b7875c25a3c95d5f6a71f5eec708a919188b",
+  "data_sha256": "e485f80b0091b6336767618112da44ad5d94fc98dd23267df8c8f7d48930c5e0",
   "data_report": {
-    "rows_in": 3174,
+    "rows_in": 3175,
     "duplicate_dates_dropped": 0,
     "bad_bars_dropped": 0,
     "bad_bar_dates": [],
     "max_gap_days": 6,
     "max_abs_daily_log_return": 0.139,
-    "rows_out": 3174,
+    "rows_out": 3175,
     "first_date": "2014-01-03",
-    "last_date": "2026-12-04"
+    "last_date": "2026-12-07"
   },
-  "git_commit": "a5338d96a8705875cd0059c0d46e996ff93b23a6",
+  "git_commit": "6883822b2fd3890ec7ec28fc038afc9e024707e7",
   "env": {
-    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
     "python": "3.12.10",
     "numpy": "2.5.3",
     "pandas": "3.0.5"
