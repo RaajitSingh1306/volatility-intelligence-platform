@@ -10,5 +10,4 @@ One notebook that motivates modelling volatility instead of returns.
 - Reads `../data/nifty_ohlcv.csv`. Statistics are in the saved cell outputs of the notebook, not copied here.
 - It tests this one series only. It does not show that returns are unpredictable in general.
 
-A second notebook on sector momentum was removed: its table was generated with `np.random.normal`, not market data.
 Sector momentum lives in the separate Nifty Sector Rotation repository.

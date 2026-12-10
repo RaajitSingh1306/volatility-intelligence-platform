@@ -265,7 +265,6 @@ export default function Home() {
           content="Walk-forward volatility forecasts for the Nifty 50: HAR-RV vs GARCH vs naive baselines, causal HMM regimes, and a volatility-targeting overlay backtest."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">

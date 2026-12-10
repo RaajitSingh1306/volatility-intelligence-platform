@@ -104,7 +104,7 @@ Run: 2026-12-12T04:25:03Z UTC, data 2014-01-03 to 2026-12-11 (3179 rows), commit
 - **Target**: log of mean daily variance over the next 5 sessions.
 - **Models**: 5-day mean (random walk), EWMA(0.94), GARCH(1,1) with Student-t errors, HAR-RV (log-OLS with lognormal correction), and HAR plus a causal regime probability.
 - **Regimes**: 2-state Gaussian HMM on log 5-day mean variance, with filtered probabilities from the forward recursion only. Parameters are refit on past data only, so no future data reaches any label.
-- **Evaluation**: expanding-window walk-forward, minimum 750 training rows. HAR refit every 21 sessions, GARCH every 63, HMM every 126. Losses are QLIKE and RMSE on log variance. Model differences use Diebold-Mariano with Newey-West lag 5.
+- **Evaluation**: expanding-window walk-forward, minimum 750 training rows. HAR and HMM refit every 126 sessions, GARCH every 63. Losses are QLIKE and RMSE on log variance. Model differences use Diebold-Mariano with Newey-West lag 5.
 - **Overlay**: weight = clip(target vol / sqrt(forecast), 0, 1), applied to the next day's return. The remainder sits in cash at a constant 6.5% (assumption). Cost is 0.2% of turnover. The Sharpe difference CI is a circular block bootstrap (block 20, 2000 reps).
 - **Leakage tests**: `tests/test_forecast.py` truncates or alters later data and checks that forecasts for earlier origins do not change. I mutation-tested it: a version where the HMM sees the future is caught by an assertion; a version where HAR trains on unrealised targets crashes with an IndexError instead of failing an assertion.
 
@@ -132,7 +132,7 @@ scripts/                       refresh.py, run_forecast_eval.py, run_overlay_bac
 results/                       JSON/CSV outputs and run_manifest.json
 app/main.py                    read-only FastAPI
 frontend/                      Next.js 14 dashboard
-tests/                         21 tests
+tests/                         25 tests
 ```
 
 ## API
