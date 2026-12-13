@@ -2,7 +2,7 @@
 
     python scripts/render_readme.py
 
-Writes results/RESULTS.md. If README.md contains <!-- RESULTS:START --> and <!-- RESULTS:END -->,
+If README.md contains <!-- RESULTS:START --> and <!-- RESULTS:END -->,
 the text between them is replaced.
 """
 import json
@@ -126,7 +126,6 @@ def main():
             "Reproduce: `python scripts/refresh.py` then `python scripts/render_readme.py`._", ""]
     body += forecast_section(fe) + [""] + overlay_section(ob) + [""] + latest_section(lt, mf)
     text = "\n".join(body) + "\n"
-    (RES / "RESULTS.md").write_text(text, encoding="utf-8")
     readme = ROOT / "README.md"
     if readme.exists():
         raw = readme.read_text(encoding="utf-8")
@@ -136,7 +135,7 @@ def main():
             readme.write_text(head + START + "\n" + text + END + tail, encoding="utf-8")
             print("README.md results section updated")
         else:
-            print("README.md has no RESULTS markers; wrote results/RESULTS.md only")
+            print("README.md has no RESULTS markers")
     print(text)
 
 

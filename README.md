@@ -121,6 +121,13 @@ Run: 2026-12-12T04:25:03Z UTC, data 2014-01-03 to 2026-12-11 (3179 rows), commit
 
 Earlier versions labelled regimes with a full-sample HMM (Viterbi), which uses future data, and fed those labels to an XGBoost next-regime classifier. That classifier's pooled AUC ranged from 0.557 to 0.711 across 10 seeds (mean 0.643), below the 0.9455 score of "tomorrow equals today". The XGBoost, SHAP, MLflow, vectorbt and Streamlit parts were removed. The two predecessor repos are archived: [Volatility-Regime-Classifier](https://github.com/RaajitSingh1306/Volatility-Regime-Classifier), [volatility-classifier-simplified](https://github.com/RaajitSingh1306/volatility-classifier-simplified). The ten-seed result is kept in `results/seed_sensitivity.json`; it was produced by the pre-rebuild XGBoost code, which is no longer in this repo, so it is a record and not rerunnable.
 
+## Research notebook (`research/01_arima_null_result.ipynb`)
+
+One exploratory notebook motivates modelling volatility instead of daily return levels on `data/nifty_ohlcv.csv` (statistics live in the saved cell outputs):
+- Augmented Dickey-Fuller unit-root test on Nifty 50 price levels and on daily log returns.
+- `ARIMA(1,0,1)` on daily log returns, checking whether the AR and MA terms are significant.
+- Engle ARCH-LM test and ACF of squared returns, checking for volatility clustering (this tests the single Nifty 50 series only and does not claim returns are unpredictable in general; cross-sectional sector momentum lives in the separate Nifty Sector Rotation project).
+
 ## Layout
 
 ```text
@@ -128,6 +135,7 @@ data.py, data_checks.py        download and validation
 regimes_causal.py              2-state HMM fit + filtered probabilities
 forecast.py                    variance proxy, five forecasters, walk-forward, QLIKE, DM test
 overlay.py                     vol-targeting backtest, bootstrap CI
+research/                      01_arima_null_result.ipynb (ADF, ARIMA null result, ARCH-LM)
 scripts/                       refresh.py, run_forecast_eval.py, run_overlay_backtest.py, render_readme.py
 results/                       JSON/CSV outputs and run_manifest.json
 app/main.py                    read-only FastAPI
