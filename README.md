@@ -22,7 +22,21 @@ pytest
 
 `python scripts/refresh.py --offline` reruns on the committed `data/nifty_ohlcv.csv` with no download. `results/run_manifest.json` records the data sha256, date range, row counts, git commit and package versions for the run.
 
-A GitHub Actions cron (`.github/workflows/refresh.yml`, weekdays 11:30 UTC) does the same and commits updated data and results. CI (`ci.yml`) runs the tests offline.
+A GitHub Actions cron (`.github/workflows/refresh.yml`, weekdays 11:30 UTC) does the same and commits updated data and results. CI (`.github/workflows/ci.yml`) runs the Python tests offline, verifies `python scripts/render_readme.py --check`, and runs a Node 20 frontend build (`npm --prefix frontend ci && npm --prefix frontend run build`).
+
+### Local Development (API + Frontend + Docker)
+
+```bash
+# API (reads committed results/ on port 8000)
+uvicorn app.main:app --port 8000
+
+# Or via Docker
+docker compose up
+
+# Frontend (Next.js)
+cp frontend/.env.local.example frontend/.env.local
+npm --prefix frontend install && npm --prefix frontend run dev
+```
 
 <!-- RESULTS:START -->
 ## Results
@@ -149,6 +163,11 @@ results/                       JSON/CSV outputs and run_manifest.json
 app/main.py                    read-only FastAPI
 frontend/                      Next.js 14 dashboard
 tests/                         25 tests
+Dockerfile, docker-compose.yml container build & local API service
+render.yaml, vercel.json       Render & Vercel deployment configs
+requirements.txt, requirements-api.txt  full pipeline vs API-only dependencies
+.github/workflows/             CI (ci.yml) and scheduled refresh (refresh.yml)
+fresh_clone_test.sh, LICENSE   fresh-clone verification script and MIT license
 ```
 
 ## API
@@ -172,4 +191,4 @@ All endpoints are GET and read from `results/`; a missing file returns 503 with 
 
 ## License
 
-MIT. Research code, not investment advice.
+[MIT License](LICENSE). Research code, not investment advice.
