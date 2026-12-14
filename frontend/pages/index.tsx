@@ -25,7 +25,7 @@ interface ModelRow {
 
 interface Evaluation {
   task: string;
-  config: { refit_hmm: number };
+  config: { refit_har?: number; refit_garch?: number; refit_hmm: number };
   n_origins: number;
   oos_range: string[];
   models: Record<string, ModelRow>;
@@ -61,6 +61,7 @@ interface HistRow {
   realized_next5_vol_ann: number;
   har_vol_ann: number;
   garch_vol_ann: number;
+  p_high?: number;
 }
 
 const MODEL_NAMES: Record<string, string> = {
@@ -130,10 +131,14 @@ function VolChart({ rows }: { rows: HistRow[] }) {
             {s.label}
           </span>
         ))}
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-2 inline-block rounded-sm bg-rose-500/20 border border-rose-500/40" />
+          High-vol regime (P &ge; 0.5)
+        </span>
       </div>
       <div className="h-5 text-xs font-mono text-slate-300 mb-1">
         {h
-          ? `${h.date}  realised ${pct(h.realized_next5_vol_ann)}  HAR ${pct(h.har_vol_ann)}  GARCH ${pct(h.garch_vol_ann)}`
+          ? `${h.date}  realised ${pct(h.realized_next5_vol_ann)}  HAR ${pct(h.har_vol_ann)}  GARCH ${pct(h.garch_vol_ann)}${h.p_high != null ? `  P(high) ${h.p_high.toFixed(2)}` : ""}`
           : "Hover the chart for values"}
       </div>
       <svg
@@ -144,6 +149,18 @@ function VolChart({ rows }: { rows: HistRow[] }) {
         role="img"
         aria-label="Realised and forecast volatility"
       >
+        {rows.map((r, i) =>
+          (r.p_high ?? 0) >= 0.5 ? (
+            <rect
+              key={`reg-${i}`}
+              x={x(Math.max(0, i - 0.5))}
+              y={pad.t}
+              width={Math.max(1.5, (W - pad.l - pad.r) / Math.max(1, rows.length - 1))}
+              height={H - pad.t - pad.b}
+              fill="rgba(244, 63, 94, 0.14)"
+            />
+          ) : null
+        )}
         {ticks.map((t) => (
           <g key={t}>
             <line x1={pad.l} x2={W - pad.r} y1={y(t / 100)} y2={y(t / 100)} stroke="#1e293b" strokeWidth="1" />
@@ -423,6 +440,37 @@ export default function Home() {
                   ? "gives a significant gain."
                   : "does not give a significant gain."}
               </p>
+              <div className="pt-2">
+                <div className="text-xs font-semibold text-slate-300 mb-2">QLIKE by calendar year (lowest in bold)</div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-slate-400">
+                        <th className="py-1.5 px-2">Year</th>
+                        {["rw", "ewma", "garch", "har"].map((m) => (
+                          <th key={m} className="py-1.5 px-2 text-right">{MODEL_NAMES[m]}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60 font-mono">
+                      {Object.entries(evaln.qlike_by_year).map(([yr, row]) => {
+                        const cols = ["rw", "ewma", "garch", "har"];
+                        const bestYr = cols.reduce((a, b) => (row[a] <= row[b] ? a : b));
+                        return (
+                          <tr key={yr}>
+                            <td className="py-1.5 px-2 text-slate-300">{yr}</td>
+                            {cols.map((m) => (
+                              <td key={m} className={`py-1.5 px-2 text-right ${m === bestYr ? "font-bold text-blue-400" : "text-slate-400"}`}>
+                                {row[m]?.toFixed(4)}
+                              </td>
+                            ))}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </>
           )}
         </section>

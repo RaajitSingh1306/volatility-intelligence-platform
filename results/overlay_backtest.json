@@ -26,51 +26,51 @@
   },
   "strategies": {
     "har_target_10": {
-      "ann_return": 0.0603,
-      "ann_vol": 0.0975,
-      "sharpe": -0.0034,
-      "max_drawdown": -0.2074,
-      "avg_weight": 0.7485,
-      "annual_turnover": 11.8775,
+      "ann_return": 0.0605,
+      "ann_vol": 0.0976,
+      "sharpe": -0.0012,
+      "max_drawdown": -0.207,
+      "avg_weight": 0.7504,
+      "annual_turnover": 11.7766,
       "sharpe_diff_vs_bh_ci95": [
-        -0.604,
-        -0.1515
+        -0.6032,
+        -0.1512
       ]
     },
     "har_target_12": {
-      "ann_return": 0.0709,
-      "ann_vol": 0.1136,
-      "sharpe": 0.0998,
-      "max_drawdown": -0.2292,
-      "avg_weight": 0.8595,
-      "annual_turnover": 9.5188,
+      "ann_return": 0.071,
+      "ann_vol": 0.1137,
+      "sharpe": 0.1005,
+      "max_drawdown": -0.2304,
+      "avg_weight": 0.8596,
+      "annual_turnover": 9.393,
       "sharpe_diff_vs_bh_ci95": [
-        -0.4809,
-        -0.0576
+        -0.4807,
+        -0.0584
       ]
     },
     "har_target_15": {
-      "ann_return": 0.09,
+      "ann_return": 0.0894,
       "ann_vol": 0.1299,
-      "sharpe": 0.2393,
-      "max_drawdown": -0.2577,
-      "avg_weight": 0.9438,
-      "annual_turnover": 5.1185,
+      "sharpe": 0.2351,
+      "max_drawdown": -0.2592,
+      "avg_weight": 0.9432,
+      "annual_turnover": 5.1323,
       "sharpe_diff_vs_bh_ci95": [
-        -0.2987,
-        0.0412
+        -0.3016,
+        0.0337
       ]
     },
     "har_target_18": {
-      "ann_return": 0.1024,
+      "ann_return": 0.1019,
       "ann_vol": 0.1398,
-      "sharpe": 0.3126,
-      "max_drawdown": -0.2829,
-      "avg_weight": 0.9763,
-      "annual_turnover": 2.5697,
+      "sharpe": 0.3092,
+      "max_drawdown": -0.2846,
+      "avg_weight": 0.976,
+      "annual_turnover": 2.6053,
       "sharpe_diff_vs_bh_ci95": [
-        -0.1811,
-        0.0743
+        -0.1822,
+        0.0678
       ]
     },
     "garch_target_10": {
@@ -183,11 +183,11 @@
     }
   },
   "env": {
-    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-    "python": "3.12.10",
-    "numpy": "2.5.3",
-    "pandas": "3.0.5",
-    "arch": "8.0.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "arch": "9.0.0",
     "hmmlearn": "0.3.3"
   }
 }

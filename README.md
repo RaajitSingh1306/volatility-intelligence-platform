@@ -35,30 +35,30 @@ Task: forecast log mean daily variance over next 5 sessions. Walk-forward, refit
 
 | Model | QLIKE | RMSE (log var) | DM t vs HAR | Significant at 5% |
 |---|---|---|---|---|
-| Last 5-day mean (random walk) | 0.3362 | 0.7229 | -2.04 | HAR better |
-| EWMA (lambda 0.94) | 0.3040 | 0.6953 | -1.78 | no |
-| GARCH(1,1)-t | 0.2820 | 0.6865 | -0.42 | no |
-| HAR-RV | 0.2777 | 0.6717 | - | - |
-| HAR + causal regime prob. | 0.2791 | 0.6726 | -0.68 | no |
+| Last 5-day mean (random walk) | 0.3362 | 0.7229 | -2.00 | HAR better |
+| EWMA (lambda 0.94) | 0.3040 | 0.6953 | -1.76 | no |
+| GARCH(1,1)-t | 0.2820 | 0.6865 | -0.41 | no |
+| HAR-RV | 0.2777 | 0.6687 | - | - |
+| HAR + causal regime prob. | 0.2771 | 0.6688 | 0.45 | no |
 
-Lowest average QLIKE: **HAR-RV**.
+Lowest average QLIKE: **HAR + causal regime prob.**.
 HAR is significantly better than: Last 5-day mean (random walk).
-The regime probability does not add a significant gain to HAR (QLIKE 0.2791 vs 0.2777).
+The regime probability does not add a significant gain to HAR (QLIKE 0.2771 vs 0.2777).
 
 QLIKE by calendar year (best in bold):
 
 | Year | Last 5-day mean (random walk) | EWMA (lambda 0.94) | GARCH(1,1)-t | HAR-RV |
 |---|---|---|---|---|
-| 2017 | 0.2693 | **0.1583** | 0.2077 | 0.2143 |
-| 2018 | 0.3698 | 0.3409 | 0.2962 | **0.2649** |
-| 2019 | 0.2832 | 0.2320 | 0.2110 | **0.1981** |
-| 2020 | **0.4890** | 0.6477 | 0.5858 | 0.6990 |
-| 2021 | 0.2156 | 0.1526 | 0.1448 | **0.1355** |
-| 2022 | 0.2119 | 0.1707 | **0.1448** | 0.1511 |
-| 2023 | 0.2492 | **0.1331** | 0.1585 | 0.1637 |
-| 2024 | 0.5732 | 0.4559 | 0.4262 | **0.3870** |
-| 2025 | 0.2919 | 0.2815 | 0.2877 | **0.2509** |
-| 2026 | 0.4016 | 0.4480 | 0.3448 | **0.2965** |
+| 2017 | 0.2693 | **0.1583** | 0.2077 | 0.1984 |
+| 2018 | 0.3698 | 0.3409 | 0.2962 | **0.2644** |
+| 2019 | 0.2832 | 0.2320 | 0.2110 | **0.1987** |
+| 2020 | **0.4890** | 0.6477 | 0.5858 | 0.7121 |
+| 2021 | 0.2156 | 0.1526 | 0.1448 | **0.1350** |
+| 2022 | 0.2119 | 0.1707 | **0.1448** | 0.1516 |
+| 2023 | 0.2492 | **0.1331** | 0.1585 | 0.1619 |
+| 2024 | 0.5732 | 0.4559 | 0.4262 | **0.3873** |
+| 2025 | 0.2919 | 0.2815 | 0.2877 | **0.2503** |
+| 2026 | 0.4016 | 0.4480 | 0.3448 | **0.2985** |
 
 Years won: Last 5-day mean (random walk) 1, EWMA (lambda 0.94) 2, GARCH(1,1)-t 1, HAR-RV 6.
 
@@ -69,10 +69,10 @@ Weight at each close = min(1, target vol / forecast vol), earned next day, rest 
 | Strategy | Sharpe | Ann. return | Ann. vol | Max drawdown | Avg weight | Turnover / yr | Sharpe diff vs B&H (95% CI) |
 |---|---|---|---|---|---|---|---|
 | Buy and hold | 0.365 | 11.6% | 16.2% | -38.4% | 1.00 | 0 | - |
-| har_target_10 | -0.003 | 6.0% | 9.8% | -20.7% | 0.75 | 11.9 | [-0.60, -0.15] |
-| har_target_12 | 0.100 | 7.1% | 11.4% | -22.9% | 0.86 | 9.5 | [-0.48, -0.06] |
-| har_target_15 | 0.239 | 9.0% | 13.0% | -25.8% | 0.94 | 5.1 | [-0.30, 0.04] |
-| har_target_18 | 0.313 | 10.2% | 14.0% | -28.3% | 0.98 | 2.6 | [-0.18, 0.07] |
+| har_target_10 | -0.001 | 6.0% | 9.8% | -20.7% | 0.75 | 11.8 | [-0.60, -0.15] |
+| har_target_12 | 0.101 | 7.1% | 11.4% | -23.0% | 0.86 | 9.4 | [-0.48, -0.06] |
+| har_target_15 | 0.235 | 8.9% | 13.0% | -25.9% | 0.94 | 5.1 | [-0.30, 0.03] |
+| har_target_18 | 0.309 | 10.2% | 14.0% | -28.5% | 0.98 | 2.6 | [-0.18, 0.07] |
 | garch_target_10 | 0.172 | 7.8% | 9.7% | -17.1% | 0.74 | 5.2 | [-0.44, 0.03] |
 | garch_target_12 | 0.208 | 8.4% | 11.4% | -20.3% | 0.86 | 4.5 | [-0.38, 0.06] |
 | garch_target_15 | 0.282 | 9.6% | 13.0% | -23.6% | 0.94 | 2.4 | [-0.27, 0.10] |
@@ -94,7 +94,15 @@ As of the close on **2026-12-11**, for the next 5 sessions:
 - Realised (range-based) volatility, last 5 / 22 sessions: 11.6% / 14.5%
 - Regime: **low-vol** (P(high-vol state) = 0.013). The two HMM states have median volatility 10.1% (low) and 19.1% (high); the states are fitted, not fixed volatility bands.
 
-Run: 2026-12-12T04:25:03Z UTC, data 2014-01-03 to 2026-12-11 (3179 rows), commit 17ad81cc, Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, Python 3.12.10.
+Run: 2026-12-13T15:04:34Z UTC, data 2014-01-03 to 2026-12-11 (3179 rows), commit 81f511f3, Windows-11-10.0.26300-SP0, Python 3.15.2.
+
+### Claim table
+
+| Claim | Evidence file | Caveat |
+|---|---|---|
+| Expanding walk-forward evaluation (2402 origins, HAR refit 21d, GARCH 63d, HMM 126d) achieves HAR-RV QLIKE 0.2777 | `results/forecast_eval.json`, `tests/test_forecast.py` | Daily OHLC gap^2 + Parkinson proxy (no intraday ticks) |
+| Causal filtered HMM regime probability does not improve HAR (QLIKE 0.2771 vs 0.2777) | `results/forecast_eval.json` | 2-state Gaussian HMM refit every 126 sessions on past data only |
+| Volatility-targeting overlay cuts max drawdown below Buy & Hold (-38.4%) across all 13 variants without raising Sharpe (0.365) | `results/overlay_backtest.json` | Nifty 50 price returns (no dividends), flat 6.5% cash rate, 20 bps turnover cost |
 <!-- RESULTS:END -->
 
 ## Method
@@ -104,7 +112,7 @@ Run: 2026-12-12T04:25:03Z UTC, data 2014-01-03 to 2026-12-11 (3179 rows), commit
 - **Target**: log of mean daily variance over the next 5 sessions.
 - **Models**: 5-day mean (random walk), EWMA(0.94), GARCH(1,1) with Student-t errors, HAR-RV (log-OLS with lognormal correction), and HAR plus a causal regime probability.
 - **Regimes**: 2-state Gaussian HMM on log 5-day mean variance, with filtered probabilities from the forward recursion only. Parameters are refit on past data only, so no future data reaches any label.
-- **Evaluation**: expanding-window walk-forward, minimum 750 training rows. HAR and HMM refit every 126 sessions, GARCH every 63. Losses are QLIKE and RMSE on log variance. Model differences use Diebold-Mariano with Newey-West lag 5.
+- **Evaluation**: expanding-window walk-forward, minimum 750 training rows. HAR refits every 21 sessions, GARCH every 63, and HMM every 126. Losses are QLIKE and RMSE on log variance. Model differences use Diebold-Mariano with Newey-West lag 5.
 - **Overlay**: weight = clip(target vol / sqrt(forecast), 0, 1), applied to the next day's return. The remainder sits in cash at a constant 6.5% (assumption). Cost is 0.2% of turnover. The Sharpe difference CI is a circular block bootstrap (block 20, 2000 reps).
 - **Leakage tests**: `tests/test_forecast.py` truncates or alters later data and checks that forecasts for earlier origins do not change. I mutation-tested it: a version where the HMM sees the future is caught by an assertion; a version where HAR trains on unrealised targets crashes with an IndexError instead of failing an assertion.
 

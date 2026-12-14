@@ -50,6 +50,6 @@ hist = pd.DataFrame({"realized_next5_vol_ann": np.sqrt(res["proxy"] * 252.0)})
 for m in MODELS:
     hist[m + "_vol_ann"] = np.sqrt(res[m] * 252.0)
 hist["p_high"] = res["p_high"]
-hist.round(5).to_csv(ROOT / "results" / "forecast_history.csv", index_label="date")
+hist.round(8).to_csv(ROOT / "results" / "forecast_history.csv", index_label="date")
 (ROOT / "results" / "forecast_eval.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 print(json.dumps({k: out[k] for k in ("oos_range", "n_origins", "models", "qlike_by_year")}, indent=2))

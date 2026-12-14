@@ -49,9 +49,10 @@ def main():
     print("data:", report["first_date"], "->", report["last_date"], "rows", report["rows_out"],
           "bad bars dropped", report["bad_bars_dropped"])
 
-    for script in ("run_forecast_eval.py", "run_overlay_backtest.py"):
-        subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, stdout=subprocess.DEVNULL)
-        print("ok", script)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "run_forecast_eval.py")], check=True, stdout=subprocess.DEVNULL)
+    print("ok run_forecast_eval.py")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "run_overlay_backtest.py"), "--from-history"], check=True, stdout=subprocess.DEVNULL)
+    print("ok run_overlay_backtest.py (reused forecast_history.csv)")
 
     RES.mkdir(exist_ok=True)
     latest = latest_forecast(df)

@@ -19,7 +19,20 @@ from overlay import COST, RF_ANNUAL, TARGETS, apply_weights, sharpe_diff_ci, sta
 
 SEED = 0
 df = pd.read_csv(ROOT / "data" / "nifty_ohlcv.csv", index_col=0, parse_dates=True)
-res, _ = walk_forward(df, seed=SEED)
+hist_path = ROOT / "results" / "forecast_history.csv"
+if "--from-history" in sys.argv and hist_path.exists():
+    hist = pd.read_csv(hist_path, index_col="date", parse_dates=True)
+    res = pd.DataFrame(
+        {
+            "har": (hist["har_vol_ann"] ** 2) / 252.0,
+            "garch": (hist["garch_vol_ann"] ** 2) / 252.0,
+            "rw": (hist["rw_vol_ann"] ** 2) / 252.0,
+            "p_high": hist["p_high"],
+        },
+        index=hist.index,
+    )
+else:
+    res, _ = walk_forward(df, seed=SEED)
 
 r_next = df["Close"].pct_change().shift(-1).reindex(res.index)
 keep = r_next.notna().to_numpy()

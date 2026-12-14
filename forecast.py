@@ -88,16 +88,17 @@ def walk_forward(df, seed=0, min_train=MIN_TRAIN):
         # in-sample regressors of the fit at this block, never as OOS forecasts
         p_for_fit = p_high_all.copy()
         p_oos[start:stop] = p_for_fit[start:stop]
-        # fit HARs for this block
-        tr = np.arange(0, start - H + 1)               # targets fully realised by origin `start`
-        tr = tr[~np.isnan(y[tr]) & ~np.isnan(X[tr]).any(axis=1)]
-        Xtr = X[tr]
-        b0, s0 = _ols(Xtr, y[tr])
+        # Refit HAR OLS every REFIT_HAR (21) sessions inside this 126-session HMM block
         Xr = np.column_stack([X, p_for_fit])
-        b1, s1 = _ols(Xr[tr], y[tr])
-        for t in range(start, stop):
-            out["har"][t] = _predict(b0, s0, X[t:t + 1])[0]
-            out["har_regime"][t] = _predict(b1, s1, Xr[t:t + 1])[0]
+        for har_start in range(start, stop, REFIT_HAR):
+            har_stop = min(har_start + REFIT_HAR, stop)
+            tr = np.arange(0, har_start - H + 1)       # targets fully realised by origin `har_start`
+            tr0 = tr[~np.isnan(y[tr]) & ~np.isnan(X[tr]).any(axis=1)]
+            b0, s0 = _ols(X[tr0], y[tr0])
+            tr1 = tr[~np.isnan(y[tr]) & ~np.isnan(Xr[tr]).any(axis=1)]
+            b1, s1 = _ols(Xr[tr1], y[tr1])
+            out["har"][har_start:har_stop] = _predict(b0, s0, X[har_start:har_stop])
+            out["har_regime"][har_start:har_stop] = _predict(b1, s1, Xr[har_start:har_stop])
     out["p_high"] = p_oos
 
     # GARCH(1,1)-t, refit expanding every REFIT_GARCH origins, filter updated daily with fixed params
