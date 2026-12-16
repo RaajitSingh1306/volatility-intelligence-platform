@@ -108,7 +108,7 @@ As of the close on **2026-12-14**, for the next 5 sessions:
 - Realised (range-based) volatility, last 5 / 22 sessions: 11.7% / 13.8%
 - Regime: **low-vol** (P(high-vol state) = 0.012). The two HMM states have median volatility 10.1% (low) and 19.1% (high); the states are fitted, not fixed volatility bands.
 
-Run: 2026-12-15T08:50:10Z UTC, data 2014-01-03 to 2026-12-14 (3180 rows), commit 04cad2c5, Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, Python 3.12.10.
+Run: 2026-12-16T05:08:12Z UTC, data 2014-01-03 to 2026-12-14 (3180 rows), commit 438f8b96, Linux-7.0.0-1018-aws-x86_64-with-glibc2.39, Python 3.12.10.
 
 ### Claim table
 
