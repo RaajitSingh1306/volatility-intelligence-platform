@@ -11,40 +11,40 @@
     "refit_garch": 63,
     "seed": 0
   },
-  "n_origins": 2406,
+  "n_origins": 2407,
   "oos_range": [
     "2017-03-08",
-    "2026-12-10"
+    "2026-12-11"
   ],
   "data_range": [
     "2014-01-03",
-    "2026-12-17"
+    "2026-12-18"
   ],
   "models": {
     "rw": {
-      "qlike": 0.3357,
-      "rmse_log": 0.7223,
-      "dm_t_vs_har": -1.9956
+      "qlike": 0.3356,
+      "rmse_log": 0.7222,
+      "dm_t_vs_har": -1.9931
     },
     "ewma": {
       "qlike": 0.3036,
       "rmse_log": 0.6949,
-      "dm_t_vs_har": -1.7643
+      "dm_t_vs_har": -1.7638
     },
     "garch": {
       "qlike": 0.2817,
       "rmse_log": 0.6863,
-      "dm_t_vs_har": -0.4174
+      "dm_t_vs_har": -0.4172
     },
     "har": {
       "qlike": 0.2773,
-      "rmse_log": 0.6682,
+      "rmse_log": 0.6683,
       "dm_t_vs_har": null
     },
     "har_regime": {
       "qlike": 0.2767,
       "rmse_log": 0.6684,
-      "dm_t_vs_har": 0.446
+      "dm_t_vs_har": 0.4404
     }
   },
   "qlike_by_year": {
@@ -112,14 +112,14 @@
       "har_regime": 0.2424
     },
     "2026": {
-      "rw": 0.3948,
-      "ewma": 0.4415,
-      "garch": 0.3407,
-      "har": 0.2941,
-      "har_regime": 0.2909
+      "rw": 0.3933,
+      "ewma": 0.4403,
+      "garch": 0.34,
+      "har": 0.2937,
+      "har_regime": 0.2906
     }
   },
-  "regime_p_high_share_above_0.5": 0.3574,
+  "regime_p_high_share_above_0.5": 0.3573,
   "env": {
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "python": "3.12.10",
