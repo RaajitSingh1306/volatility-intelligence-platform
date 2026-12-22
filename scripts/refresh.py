@@ -30,9 +30,10 @@ RES = ROOT / "results"
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--offline", action="store_true")
-    args = ap.parse_args()
+    """Download/load OHLC data, validate, run evaluations and backtest, and write manifest."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args()
 
     backup = DATA.read_bytes() if DATA.exists() else None
     if not args.offline:
