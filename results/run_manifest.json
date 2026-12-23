@@ -1,7 +1,7 @@
 {
-  "run_utc": "2026-12-22T18:05:33Z",
+  "run_utc": "2026-12-23T18:02:06Z",
   "offline": false,
-  "data_sha256": "c2679920b0e450b16d9ce4c8d616fc1f4d0cdcaf4ff2d8d0dcb1e28e7057e8db",
+  "data_sha256": "1f8b1ef3831281f8956c050ca53dfe0f93c636e2a5021aff7c2a30be7fdf4c5b",
   "data_report": {
     "rows_in": 3186,
     "duplicate_dates_dropped": 0,
@@ -11,9 +11,9 @@
     "max_abs_daily_log_return": 0.139,
     "rows_out": 3186,
     "first_date": "2014-01-03",
-    "last_date": "2026-12-22"
+    "last_date": "2026-12-23"
   },
-  "git_commit": "43993faaba2b1434acfae183e879eb45c760f38e",
+  "git_commit": "70bc75cf762b2ab18a5664894d44e76a79a54b5c",
   "env": {
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "python": "3.12.10",

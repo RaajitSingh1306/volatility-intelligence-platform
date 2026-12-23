@@ -103,14 +103,14 @@ Task: forecast log mean daily variance over next 5 sessions. Walk-forward, refit
 | Model | QLIKE | RMSE (log var) | DM t vs HAR (lag 5 / 10 / 20) | Significant at 5% |
 |---|---|---|---|---|
 | Last 5-day mean (random walk) | 0.3353 | 0.7219 | -1.99 / -1.65 / -1.48 | borderline |
-| EWMA (lambda 0.94) | 0.3035 | 0.6948 | -1.77 / -1.49 / -1.34 | no |
+| EWMA (lambda 0.94) | 0.3035 | 0.6949 | -1.77 / -1.49 / -1.34 | no |
 | GARCH(1,1)-t | 0.2816 | 0.6862 | -0.42 / -0.36 / -0.32 | no |
-| HAR-RV | 0.2771 | 0.6682 | - | - |
+| HAR-RV | 0.2772 | 0.6682 | - | - |
 | HAR + causal regime prob. | 0.2765 | 0.6683 | 0.43 / 0.39 / 0.38 | no |
 
-Lowest average QLIKE: **HAR + causal regime prob.** (0.2765 vs 0.2771 for plain HAR-RV; difference not significant).
+Lowest average QLIKE: **HAR + causal regime prob.** (0.2765 vs 0.2772 for plain HAR-RV; difference not significant).
 Borderline (depends on Newey-West lag): Last 5-day mean (random walk).
-The regime probability does not add a significant gain to HAR (QLIKE 0.2765 vs 0.2771).
+The regime probability does not add a significant gain to HAR (QLIKE 0.2765 vs 0.2772).
 
 QLIKE by calendar year (best in bold):
 
@@ -125,7 +125,7 @@ QLIKE by calendar year (best in bold):
 | 2023 | 0.2492 | **0.1331** | 0.1585 | 0.1619 |
 | 2024 | 0.5732 | 0.4559 | 0.4262 | **0.3873** |
 | 2025 | 0.2919 | 0.2815 | 0.2877 | **0.2503** |
-| 2026 | 0.3901 | 0.4379 | 0.3383 | **0.2921** |
+| 2026 | 0.3902 | 0.4379 | 0.3384 | **0.2922** |
 
 Years won: Last 5-day mean (random walk) 1, EWMA (lambda 0.94) 2, GARCH(1,1)-t 1, HAR-RV 6.
 
@@ -154,21 +154,21 @@ Max drawdown smaller than buy-and-hold in 13 of 13 variants. Sharpe above buy-an
 
 ### Latest forecast (snapshot of the last run)
 
-As of the close on **2026-12-22**, for the next 5 sessions:
+As of the close on **2026-12-23**, for the next 5 sessions:
 
-- HAR-RV volatility forecast: 13.8% annualised
-- GARCH(1,1)-t volatility forecast: 12.5% annualised
-- Realised (range-based) volatility, last 5 / 22 sessions: 10.8% / 13.9%
-- Regime: **low-vol** (P(high-vol state) = 0.006). The two HMM states have median volatility 10.1% (low) and 19.1% (high); the states are fitted, not fixed volatility bands.
+- HAR-RV volatility forecast: 13.5% annualised
+- GARCH(1,1)-t volatility forecast: 12.4% annualised
+- Realised (range-based) volatility, last 5 / 22 sessions: 10.5% / 13.9%
+- Regime: **low-vol** (P(high-vol state) = 0.005). The two HMM states have median volatility 10.1% (low) and 19.1% (high); the states are fitted, not fixed volatility bands.
 
-Run: 2026-12-22T18:05:33Z UTC, data 2014-01-03 to 2026-12-22 (3186 rows), commit 43993faa, Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, Python 3.12.10.
+Run: 2026-12-23T18:02:06Z UTC, data 2014-01-03 to 2026-12-23 (3186 rows), commit 70bc75cf, Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, Python 3.12.10.
 
 ### Claim table
 
 | Claim | Evidence file | Caveat |
 |---|---|---|
-| Expanding walk-forward evaluation (2409 origins, HAR refit 21d, GARCH 63d, HMM 126d) achieves HAR-RV QLIKE 0.2771 | `results/forecast_eval.json`, `tests/test_forecast.py` | Daily OHLC gap^2 + Parkinson proxy (no intraday ticks) |
-| Causal filtered HMM regime probability does not improve HAR (QLIKE 0.2765 vs 0.2771) | `results/forecast_eval.json` | 2-state Gaussian HMM refit every 126 sessions on past data only |
+| Expanding walk-forward evaluation (2409 origins, HAR refit 21d, GARCH 63d, HMM 126d) achieves HAR-RV QLIKE 0.2772 | `results/forecast_eval.json`, `tests/test_forecast.py` | Daily OHLC gap^2 + Parkinson proxy (no intraday ticks) |
+| Causal filtered HMM regime probability does not improve HAR (QLIKE 0.2765 vs 0.2772) | `results/forecast_eval.json` | 2-state Gaussian HMM refit every 126 sessions on past data only |
 | Volatility-targeting overlay cuts max drawdown below Buy & Hold (-38.4%) across all 13 variants without raising Sharpe (0.357) | `results/overlay_backtest.json` | Nifty 50 price returns (no dividends), flat 6.5% cash rate, 20 bps turnover cost |
 <!-- RESULTS:END -->
 
