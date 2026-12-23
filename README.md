@@ -1,6 +1,6 @@
 # Volatility Intelligence Platform — Nifty 50
 
-**Status:** Working   ·   **Demo:** [Dashboard](https://volatility-intelligence-platform.vercel.app) · [API docs](https://volatility-intelligence-platform.onrender.com/docs)
+**Status:** Working   ·   **Demo:** [Dashboard](https://volatility-intelligence-platform.vercel.app) · [API docs](https://volatility-intelligence-platform.onrender.com/docs)   ·   **Repo:** [GitHub](https://github.com/RaajitSingh1306/volatility-intelligence-platform)
 
 Walk-forward test of whether a causal 2-state volatility-regime model improves 5-day-ahead Nifty 50 variance forecasts, and whether volatility targeting improves a long-only index position. **Headline finding:** **HAR + causal regime prob.** achieves the lowest average QLIKE (**0.2771** vs **0.2777** for plain HAR-RV; difference not significant, DM `t = 0.45`). HAR-RV's advantage over the 5-day random walk (`0.3362`) is **borderline** and depends on the Newey-West lag (`t = -2.00` at lag 5, `-1.66` at lag 10, `-1.48` at lag 20). Volatility targeting cuts max drawdown in 13/13 variants without raising Sharpe above buy-and-hold (`0.365`). _(Live values auto-refreshed by GitHub Actions inside [Results](#results) below.)_
 
