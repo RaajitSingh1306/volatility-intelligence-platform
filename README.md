@@ -2,7 +2,7 @@
 
 **Status:** Working   ·   **Demo:** [Dashboard](https://volatility-intelligence-platform.vercel.app) · [API docs](https://volatility-intelligence-platform.onrender.com/docs)   ·   **Repo:** [GitHub](https://github.com/RaajitSingh1306/volatility-intelligence-platform)
 
-Walk-forward test of whether a causal 2-state volatility-regime model improves 5-day-ahead Nifty 50 variance forecasts, and whether volatility targeting improves a long-only index position. **Headline finding:** **HAR + causal regime prob.** achieves the lowest average QLIKE (**0.2771** vs **0.2777** for plain HAR-RV; difference not significant, DM `t = 0.45`). HAR-RV's advantage over the 5-day random walk (`0.3362`) is **borderline** and depends on the Newey-West lag (`t = -2.00` at lag 5, `-1.66` at lag 10, `-1.48` at lag 20). Volatility targeting cuts max drawdown in 13/13 variants without raising Sharpe above buy-and-hold (`0.365`). _(Live values auto-refreshed by GitHub Actions inside [Results](#results) below.)_
+Walk-forward test of whether a causal 2-state volatility-regime model improves 5-day-ahead Nifty 50 variance forecasts, and whether volatility targeting improves a long-only index position. **Headline finding:** a causal HMM regime signal adds no significant forecasting gain over HAR-RV (DM test not significant), HAR-RV's advantage over the 5-day random walk is **borderline** and depends on the Newey-West lag (`5 / 10 / 20`), and volatility targeting cuts max drawdown across all variants without raising Sharpe above buy-and-hold. _(Live numbers are auto-refreshed daily by GitHub Actions inside [Results](#results) below.)_
 
 ## Problem
 
@@ -11,7 +11,7 @@ Portfolio managers and risk analysts running long-only Indian equity exposure (`
 ## Dataset
 
 - **Source:** Yahoo Finance daily OHLC for `^NSEI` (Nifty 50), stored in `data/nifty_ohlcv.csv` (refreshed weekdays at 11:30 UTC via `.github/workflows/refresh.yml`).
-- **Size & time range:** 3,179 daily bars from `2014-01-03` to `2026-12-11` (see `results/run_manifest.json` for latest SHA-256 and dates).
+- **Size & time range:** Daily bars starting `2014-01-03` (see [Results](#results) and `results/run_manifest.json` for latest row count, end date, and SHA-256).
 - **Target:** Log mean daily variance over the next 5 trading sessions (overnight gap² + Parkinson range variance).
 - **License:** Yahoo Finance public market data terms (research use; not audited exchange tick data).
 
@@ -19,7 +19,7 @@ Portfolio managers and risk analysts running long-only Indian equity exposure (`
 
 - **Validation** (`data_checks.py`): drops impossible OHLC bars and duplicate dates; raises on fewer than 1,500 rows or any daily move > 25%.
 - **Variance proxy** (`forecast.py`): overnight gap squared plus Parkinson range variance (the overnight gap contributes ~39% of Nifty variance, so range-only estimators understate it).
-- **Split:** Expanding-window walk-forward with minimum 750 training rows (2,402 out-of-sample forecasts, `2017-03-08` to `2026-12-04`). HAR refits every 21 sessions, GARCH every 63, HMM every 126.
+- **Split:** Expanding-window walk-forward with minimum 750 training rows (see [Results](#results) for the current out-of-sample forecast count and date range). HAR refits every 21 sessions, GARCH every 63, HMM every 126.
 - **Leakage checks:** `tests/test_forecast.py` truncates/alters future data and asserts earlier forecasts are bit-identical. HMM uses **filtered** forward-recursion probabilities only (no Viterbi smoothing).
 
 ## Data limitations
@@ -32,7 +32,7 @@ Portfolio managers and risk analysts running long-only Indian equity exposure (`
 
 - **Baselines:** 5-day mean (random walk), EWMA (`λ = 0.94`), and GARCH(1,1)-t.
 - **Final models:** HAR-RV (log-OLS with lognormal correction) and HAR + causal 2-state Gaussian HMM regime probability (`regimes_causal.py`).
-- **Why chosen:** HAR-RV is parsimonious, fast to refit on expanding windows, and has lower QLIKE than the random walk (borderline DM `t = -2.00 / -1.66 / -1.48` at lags `5 / 10 / 20`), while explicitly testing whether causal regime filtering adds incremental signal.
+- **Why chosen:** HAR-RV is parsimonious, fast to refit on expanding windows, and achieves lower QLIKE than the random walk (though the DM test is borderline across Newey-West lags `5 / 10 / 20`), while explicitly testing whether causal regime filtering adds incremental signal.
 
 ## System design and implementation
 
