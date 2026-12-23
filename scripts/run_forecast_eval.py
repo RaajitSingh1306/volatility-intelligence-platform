@@ -35,14 +35,21 @@ payload = {
     "task": "forecast log mean daily variance over next %d sessions" % H,
     "proxy": "overnight gap^2 + Parkinson range variance (daily OHLC)",
     "loss": "QLIKE = proxy/h - log(proxy/h) - 1 (lower is better)",
-    "dm_note": "dm_t_vs_har < 0 means HAR has the lower loss; Newey-West lag %d" % H,
+    "dm_note": "dm_t_vs_har < 0 means HAR has the lower loss; Newey-West lag %d (also reported at lags 5, 10, 20)" % H,
     "config": {"horizon": H, "min_train": MIN_TRAIN, "refit_har": REFIT_HAR, "refit_hmm": REFIT_HMM,
                "refit_garch": REFIT_GARCH, "seed": SEED},
     "n_origins": int(len(eval_df)),
     "oos_range": [str(eval_df.index[0].date()), str(eval_df.index[-1].date())],
     "data_range": [str(df.index[0].date()), str(df.index[-1].date())],
     "models": {
-        model_name: {metric: (None if val is None else round(val, 4)) for metric, val in summary[model_name].items()}
+        model_name: {
+            metric: (
+                None if val is None else (
+                    {k: round(v, 4) for k, v in val.items()} if isinstance(val, dict) else round(val, 4)
+                )
+            )
+            for metric, val in summary[model_name].items()
+        }
         for model_name in MODELS
     },
     "qlike_by_year": by_year,

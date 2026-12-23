@@ -2,7 +2,7 @@
   "task": "forecast log mean daily variance over next 5 sessions",
   "proxy": "overnight gap^2 + Parkinson range variance (daily OHLC)",
   "loss": "QLIKE = proxy/h - log(proxy/h) - 1 (lower is better)",
-  "dm_note": "dm_t_vs_har < 0 means HAR has the lower loss; Newey-West lag 5",
+  "dm_note": "dm_t_vs_har < 0 means HAR has the lower loss; Newey-West lag 5 (also reported at lags 5, 10, 20)",
   "config": {
     "horizon": 5,
     "min_train": 750,
@@ -24,27 +24,48 @@
     "rw": {
       "qlike": 0.3362,
       "rmse_log": 0.7229,
-      "dm_t_vs_har": -1.9972
+      "dm_t_vs_har": -1.9972,
+      "dm_t_vs_har_by_lag": {
+        "5": -1.9972,
+        "10": -1.6553,
+        "20": -1.4836
+      }
     },
     "ewma": {
       "qlike": 0.304,
       "rmse_log": 0.6953,
-      "dm_t_vs_har": -1.7609
+      "dm_t_vs_har": -1.7609,
+      "dm_t_vs_har_by_lag": {
+        "5": -1.7609,
+        "10": -1.4859,
+        "20": -1.3365
+      }
     },
     "garch": {
       "qlike": 0.282,
       "rmse_log": 0.6865,
-      "dm_t_vs_har": -0.4072
+      "dm_t_vs_har": -0.4072,
+      "dm_t_vs_har_by_lag": {
+        "5": -0.4072,
+        "10": -0.347,
+        "20": -0.3098
+      }
     },
     "har": {
       "qlike": 0.2777,
       "rmse_log": 0.6687,
-      "dm_t_vs_har": null
+      "dm_t_vs_har": null,
+      "dm_t_vs_har_by_lag": null
     },
     "har_regime": {
       "qlike": 0.2771,
       "rmse_log": 0.6688,
-      "dm_t_vs_har": 0.446
+      "dm_t_vs_har": 0.446,
+      "dm_t_vs_har_by_lag": {
+        "5": 0.446,
+        "10": 0.4084,
+        "20": 0.3958
+      }
     }
   },
   "qlike_by_year": {

@@ -155,14 +155,18 @@ def dm_test(loss_1, loss_2, lag=H):
 
 
 def summarize(results):
-    """Summarize mean QLIKE, log-variance RMSE, and DM t-stat vs HAR for each model."""
+    """Summarize mean QLIKE, log-variance RMSE, and DM t-stat vs HAR (lags 5, 10, 20) for each model."""
     rows = {}
+    har_qlike = qlike(results["proxy"].to_numpy(), results["har"].to_numpy())
     for model_name in ["rw", "ewma", "garch", "har", "har_regime"]:
         model_qlike = qlike(results["proxy"].to_numpy(), results[model_name].to_numpy())
         rows[model_name] = {
             "qlike": float(model_qlike.mean()),
             "rmse_log": float(np.sqrt(np.mean((np.log(results[model_name]) - np.log(results["proxy"])) ** 2))),
-            "dm_t_vs_har": None if model_name == "har" else dm_test(qlike(results["proxy"], results["har"]), model_qlike),
+            "dm_t_vs_har": None if model_name == "har" else dm_test(har_qlike, model_qlike, lag=H),
+            "dm_t_vs_har_by_lag": None if model_name == "har" else {
+                str(lag): float(dm_test(har_qlike, model_qlike, lag=lag)) for lag in (5, 10, 20)
+            },
         }
     return rows
 

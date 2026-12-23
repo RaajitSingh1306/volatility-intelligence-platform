@@ -32,32 +32,52 @@ def forecast_section(forecast_eval):
     best = min(models, key=lambda model: models[model]["qlike"])
     lines = ["### Forecast accuracy", "",
              "Task: %s. Walk-forward, refit on past data only, %d forecasts, %s to %s. "
-             "Loss: QLIKE (lower is better). DM t < 0 means HAR has the lower loss; |t| > 1.96 is significant at 5%%."
+             "Loss: QLIKE (lower is better). DM t < 0 means HAR has the lower loss; |t| > 1.96 is significant at 5%% (checked at Newey-West lags 5, 10, and 20)."
              % (forecast_eval["task"], forecast_eval["n_origins"], forecast_eval["oos_range"][0], forecast_eval["oos_range"][1]), "",
-             "| Model | QLIKE | RMSE (log var) | DM t vs HAR | Significant at 5% |", "|---|---|---|---|---|"]
-    sig_better, sig_worse = [], []
+             "| Model | QLIKE | RMSE (log var) | DM t vs HAR (lag 5 / 10 / 20) | Significant at 5% |", "|---|---|---|---|---|"]
+    sig_better, sig_worse, borderline = [], [], []
     for model in ["rw", "ewma", "garch", "har", "har_regime"]:
         metrics = models[model]
         dm_t = metrics["dm_t_vs_har"]
+        dm_lags = metrics.get("dm_t_vs_har_by_lag")
         if dm_t is None:
             flag, dm_str = "-", "-"
         else:
-            dm_str = "%.2f" % dm_t
-            if dm_t < -1.96:
-                flag = "HAR better"
-                sig_better.append(model)
-            elif dm_t > 1.96:
-                flag = "model better"
-                sig_worse.append(model)
+            if dm_lags:
+                lag_vals = [dm_lags["5"], dm_lags["10"], dm_lags["20"]]
+                dm_str = "%.2f / %.2f / %.2f" % tuple(lag_vals)
+                neg_hits = [v < -1.96 for v in lag_vals]
+                pos_hits = [v > 1.96 for v in lag_vals]
+                if all(neg_hits):
+                    flag = "HAR better"
+                    sig_better.append(model)
+                elif all(pos_hits):
+                    flag = "model better"
+                    sig_worse.append(model)
+                elif any(neg_hits) or any(pos_hits):
+                    flag = "borderline"
+                    borderline.append(model)
+                else:
+                    flag = "no"
             else:
-                flag = "no"
+                dm_str = "%.2f" % dm_t
+                if dm_t < -1.96:
+                    flag = "HAR better"
+                    sig_better.append(model)
+                elif dm_t > 1.96:
+                    flag = "model better"
+                    sig_worse.append(model)
+                else:
+                    flag = "no"
         lines.append("| %s | %.4f | %.4f | %s | %s |" % (NAMES[model], metrics["qlike"], metrics["rmse_log"], dm_str, flag))
-    lines += ["", "Lowest average QLIKE: **%s**." % NAMES[best]]
+    lines += ["", "Lowest average QLIKE: **%s** (%.4f vs %.4f for plain HAR-RV; difference not significant)." % (NAMES[best], models[best]["qlike"], models["har"]["qlike"])]
     if sig_better:
-        lines.append("HAR is significantly better than: %s." % ", ".join(NAMES[model] for model in sig_better))
+        lines.append("HAR is significantly better across all lags (5, 10, 20) than: %s." % ", ".join(NAMES[model] for model in sig_better))
+    if borderline:
+        lines.append("Borderline (depends on Newey-West lag): %s." % ", ".join(NAMES[model] for model in borderline))
     if sig_worse:
-        lines.append("Significantly better than HAR: %s." % ", ".join(NAMES[model] for model in sig_worse))
-    if not sig_better and not sig_worse:
+        lines.append("Significantly better than HAR across all lags: %s." % ", ".join(NAMES[model] for model in sig_worse))
+    if not sig_better and not sig_worse and not borderline:
         lines.append("No model differs from HAR at the 5% level.")
     har_regime = models["har_regime"]
     gain = models["har"]["qlike"] - har_regime["qlike"]
