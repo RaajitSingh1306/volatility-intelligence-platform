@@ -34,19 +34,22 @@ def _path(name: str) -> Path:
 
 
 def _json(name: str) -> dict:
-    p = _path(name)
-    if not p.exists():
+    """Load a JSON artifact from RES or raise HTTP 503 if missing."""
+    path = _path(name)
+    if not path.exists():
         raise HTTPException(status_code=503, detail="%s not found. Run `python scripts/refresh.py`." % name)
-    return json.loads(p.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.get("/health")
 def health() -> dict:
+    """Liveness check endpoint."""
     return {"status": "ok"}
 
 
 @app.get("/")
 def root() -> dict:
+    """Return service metadata, last run timestamp, data range, and available endpoints."""
     manifest = _json("run_manifest.json")
     return {
         "service": "volatility-intelligence-platform",
@@ -59,33 +62,38 @@ def root() -> dict:
 
 @app.get("/forecast/latest")
 def forecast_latest() -> dict:
-    out = _json("latest.json")
+    """Return the latest horizon volatility forecast and regime probability snapshot."""
+    payload = _json("latest.json")
     manifest = _json("run_manifest.json")
-    out["run_utc"] = manifest["run_utc"]
-    out["note"] = "Forecast of mean daily volatility over the next %d sessions after as_of. Not investment advice." % out["horizon_sessions"]
-    return out
+    payload["run_utc"] = manifest["run_utc"]
+    payload["note"] = "Forecast of mean daily volatility over the next %d sessions after as_of. Not investment advice." % payload["horizon_sessions"]
+    return payload
 
 
 @app.get("/evaluation")
 def evaluation() -> dict:
+    """Return walk-forward model comparison metrics and Diebold-Mariano test results."""
     return _json("forecast_eval.json")
 
 
 @app.get("/backtest")
 def backtest() -> dict:
+    """Return volatility-targeting overlay backtest metrics and bootstrap CIs."""
     return _json("overlay_backtest.json")
 
 
 @app.get("/manifest")
 def manifest() -> dict:
+    """Return provenance metadata for the latest refresh run."""
     return _json("run_manifest.json")
 
 
 @app.get("/history")
 def history(last_n: int = Query(250, ge=1, le=2000)) -> list:
-    p = _path("forecast_history.csv")
-    if not p.exists():
+    """Return the most recent `last_n` rows from the saved forecast history CSV."""
+    path = _path("forecast_history.csv")
+    if not path.exists():
         raise HTTPException(status_code=503, detail="forecast_history.csv not found. Run `python scripts/refresh.py`.")
-    with p.open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))
-    return [{k: (v if k == "date" else float(v)) for k, v in r.items()} for r in rows[-last_n:]]
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    return [{col: (val if col == "date" else float(val)) for col, val in row.items()} for row in rows[-last_n:]]

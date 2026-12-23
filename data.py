@@ -11,7 +11,7 @@ Usage
 
 import logging
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -35,10 +35,10 @@ def drop_open_session(df, now_ist):
     """Drop the bar dated today (IST) while that session is still open (before 16:00 IST)."""
     if now_ist.hour >= 16:
         return df
-    idx = pd.DatetimeIndex(df.index)
-    if idx.tz is not None:
-        idx = idx.tz_localize(None)
-    return df[idx.normalize() < pd.Timestamp(now_ist.date())]
+    date_index = pd.DatetimeIndex(df.index)
+    if date_index.tz is not None:
+        date_index = date_index.tz_localize(None)
+    return df[date_index.normalize() < pd.Timestamp(now_ist.date())]
 
 
 def fetch_nifty(

@@ -2,7 +2,7 @@
   "task": "forecast log mean daily variance over next 5 sessions",
   "proxy": "overnight gap^2 + Parkinson range variance (daily OHLC)",
   "loss": "QLIKE = proxy/h - log(proxy/h) - 1 (lower is better)",
-  "dm_note": "dm_t_vs_har < 0 means HAR has the lower loss; Newey-West lag 5",
+  "dm_note": "dm_t_vs_har < 0 means HAR has the lower loss; Newey-West lag 5 (also reported at lags 5, 10, 20)",
   "config": {
     "horizon": 5,
     "min_train": 750,
@@ -24,27 +24,48 @@
     "rw": {
       "qlike": 0.3353,
       "rmse_log": 0.7219,
-      "dm_t_vs_har": -1.9906
+      "dm_t_vs_har": -1.9906,
+      "dm_t_vs_har_by_lag": {
+        "5": -1.9906,
+        "10": -1.6499,
+        "20": -1.4788
+      }
     },
     "ewma": {
       "qlike": 0.3035,
       "rmse_log": 0.6948,
-      "dm_t_vs_har": -1.7658
+      "dm_t_vs_har": -1.7658,
+      "dm_t_vs_har_by_lag": {
+        "5": -1.7658,
+        "10": -1.49,
+        "20": -1.3402
+      }
     },
     "garch": {
       "qlike": 0.2816,
       "rmse_log": 0.6862,
-      "dm_t_vs_har": -0.4186
+      "dm_t_vs_har": -0.4186,
+      "dm_t_vs_har_by_lag": {
+        "5": -0.4186,
+        "10": -0.3567,
+        "20": -0.3185
+      }
     },
     "har": {
       "qlike": 0.2771,
       "rmse_log": 0.6682,
-      "dm_t_vs_har": null
+      "dm_t_vs_har": null,
+      "dm_t_vs_har_by_lag": null
     },
     "har_regime": {
       "qlike": 0.2765,
       "rmse_log": 0.6683,
-      "dm_t_vs_har": 0.4298
+      "dm_t_vs_har": 0.4298,
+      "dm_t_vs_har_by_lag": {
+        "5": 0.4298,
+        "10": 0.3936,
+        "20": 0.3815
+      }
     }
   },
   "qlike_by_year": {
@@ -121,12 +142,12 @@
   },
   "regime_p_high_share_above_0.5": 0.357,
   "env": {
-    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-    "python": "3.12.10",
-    "numpy": "2.5.3",
-    "pandas": "3.0.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
     "scipy": "1.18.1",
-    "arch": "8.0.0",
+    "arch": "9.0.0",
     "hmmlearn": "0.3.3"
   }
 }
