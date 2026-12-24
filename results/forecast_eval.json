@@ -11,60 +11,60 @@
     "refit_garch": 63,
     "seed": 0
   },
-  "n_origins": 2409,
+  "n_origins": 2411,
   "oos_range": [
     "2017-03-08",
-    "2026-12-15"
+    "2026-12-17"
   ],
   "data_range": [
     "2014-01-03",
-    "2026-12-23"
+    "2026-12-24"
   ],
   "models": {
     "rw": {
-      "qlike": 0.3353,
-      "rmse_log": 0.7219,
-      "dm_t_vs_har": -1.9905,
+      "qlike": 0.3351,
+      "rmse_log": 0.7217,
+      "dm_t_vs_har": -1.9881,
       "dm_t_vs_har_by_lag": {
-        "5": -1.9905,
-        "10": -1.6497,
-        "20": -1.4787
+        "5": -1.9881,
+        "10": -1.6478,
+        "20": -1.4769
       }
     },
     "ewma": {
-      "qlike": 0.3035,
-      "rmse_log": 0.6949,
+      "qlike": 0.3033,
+      "rmse_log": 0.6947,
       "dm_t_vs_har": -1.7658,
       "dm_t_vs_har_by_lag": {
         "5": -1.7658,
-        "10": -1.4901,
+        "10": -1.49,
         "20": -1.3402
       }
     },
     "garch": {
-      "qlike": 0.2816,
-      "rmse_log": 0.6862,
-      "dm_t_vs_har": -0.4186,
+      "qlike": 0.2814,
+      "rmse_log": 0.6861,
+      "dm_t_vs_har": -0.4177,
       "dm_t_vs_har_by_lag": {
-        "5": -0.4186,
-        "10": -0.3567,
-        "20": -0.3185
+        "5": -0.4177,
+        "10": -0.3559,
+        "20": -0.3179
       }
     },
     "har": {
-      "qlike": 0.2772,
-      "rmse_log": 0.6682,
+      "qlike": 0.277,
+      "rmse_log": 0.6681,
       "dm_t_vs_har": null,
       "dm_t_vs_har_by_lag": null
     },
     "har_regime": {
-      "qlike": 0.2765,
+      "qlike": 0.2764,
       "rmse_log": 0.6683,
-      "dm_t_vs_har": 0.4294,
+      "dm_t_vs_har": 0.4177,
       "dm_t_vs_har_by_lag": {
-        "5": 0.4294,
-        "10": 0.3932,
-        "20": 0.3812
+        "5": 0.4177,
+        "10": 0.3825,
+        "20": 0.3709
       }
     }
   },
@@ -133,14 +133,14 @@
       "har_regime": 0.2424
     },
     "2026": {
-      "rw": 0.3902,
-      "ewma": 0.4379,
-      "garch": 0.3384,
-      "har": 0.2922,
-      "har_regime": 0.2893
+      "rw": 0.3872,
+      "ewma": 0.4353,
+      "garch": 0.3364,
+      "har": 0.2908,
+      "har_regime": 0.2881
     }
   },
-  "regime_p_high_share_above_0.5": 0.357,
+  "regime_p_high_share_above_0.5": 0.3567,
   "env": {
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "python": "3.12.10",
